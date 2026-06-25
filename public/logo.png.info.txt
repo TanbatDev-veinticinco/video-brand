@@ -1,0 +1,23 @@
+LOGO PLACEMENT INSTRUCTIONS
+============================
+
+This application requires a logo.png file in the /public folder.
+
+The logo will be:
+- Placed in the top-left corner of the video
+- Scaled to approximately 150px width (maintains aspect ratio)
+- Positioned with a 20px margin from the top and left edges
+
+Recommended logo specifications:
+- Format: PNG with transparency
+- Size: 200x80px to 300x120px
+- Background: Transparent
+- Content: Your company logo or branding
+
+For best results:
+1. Create or export your logo as a PNG file
+2. Ensure it has a transparent background
+3. Make sure the logo is clearly visible on video backgrounds
+4. Name it "logo.png" and place it in the /public folder
+
+The included logo.png is a minimal placeholder. Replace it with your actual logo.

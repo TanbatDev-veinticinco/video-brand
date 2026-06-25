@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logo Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        #logoCanvas {
+            border: 2px solid #8B5CF6;
+            margin: 20px 0;
+        }
+        button {
+            background: linear-gradient(to right, #8B5CF6, #EC4899);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .instructions {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Logo Generator for Video Branding Tool</h1>
+    <p>This page generates a logo.png file for your Video Branding Tool.</p>
+    
+    <canvas id="logoCanvas" width="300" height="120"></canvas>
+    <br>
+    <button onclick="downloadLogo()">Download logo.png</button>
+
+    <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click the "Download logo.png" button above</li>
+            <li>Save the file to the <code>/public</code> folder in your project</li>
+            <li>Replace the existing logo.png file</li>
+            <li>Refresh your Video Branding Tool application</li>
+        </ol>
+        <p><strong>Note:</strong> You can customize the logo by editing this HTML file and changing the canvas drawing code below.</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('logoCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Create gradient background
+        const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        gradient.addColorStop(0, '#8B5CF6');
+        gradient.addColorStop(1, '#EC4899');
+
+        // Draw rounded rectangle background
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, canvas.width, canvas.height, 15);
+        ctx.fill();
+
+        // Add text
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 36px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('YOUR LOGO', canvas.width / 2, canvas.height / 2);
+
+        // Add subtitle
+        ctx.font = '16px Arial';
+        ctx.fillText('Video Branding', canvas.width / 2, canvas.height / 2 + 30);
+
+        function downloadLogo() {
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'logo.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                alert('Logo downloaded! Save it to the /public folder in your project.');
+            }, 'image/png');
+        }
+    </script>
+</body>
+</html>
